@@ -9,8 +9,10 @@ params:
   SCREENWIDTH: 88.6
   IMAGE_SIZE_H: 0.5
   IMAGE_OFFSET: 0.6
-  BUTTON_1: 'a'
-  BUTTON_2: 'l'
+  BUTTON_1_keyboard: 'a'
+  BUTTON_2_keyboard: 'l'
+  BUTTON_1_scanner: '1'
+  BUTTON_2_scanner: '2'
   BUTTON_QUIT: 'q'
   BUTTON_NEXTPHASE: 'space'
   BUTTON_SCANNER: w

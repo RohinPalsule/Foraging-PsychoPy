@@ -63,15 +63,40 @@ dig_sequence = [image_prefix+"dig.jpg", image_prefix+"land.jpg", image_prefix+"d
 index = 0
 first_planet = True
 
-keyList = [config['params']['BUTTON_1'],config['params']['BUTTON_2']]
+galaxy_order = [[0, 0, 1, 1, 1, 2, 2, 2, 0, 0, 0, 0, 0, 2, 2, 1, 2, 2, 2, 2], 
+                [0, 0, 0, 2, 2, 2, 2, 2, 1, 2, 2, 0, 0, 0, 0, 2, 2, 2, 2, 2], 
+                [1, 2, 1, 1, 1, 1, 2, 2, 1, 1, 2, 2, 2, 2, 1, 1, 2, 2, 2, 2], 
+                [0, 0, 0, 2, 2, 2, 2, 2, 2, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2], 
+                [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 1]]
+
+run_study_dict = {} # Trying to save the data run by run
 
 if len(sys.argv) < 2: # Call participant ID in terminal
     print("Error: No participant ID provided.")
     print("Usage: python3 experiment.py <participant_id>")
     sys.exit(1)  # Exit with error code 1
 
-# Get participant ID from command-line argument
-participant_id = sys.argv[1]
+import argparse
+
+parser = argparse.ArgumentParser()
+
+parser.add_argument("participant_id", help="Participant ID")
+parser.add_argument(
+    "-p", "--practice",
+    action="store_true",
+    help="Run the experiment in practice mode"
+)
+
+args = parser.parse_args()
+
+participant_id = args.participant_id
+practice = args.practice
+
+if practice:
+    keyList = [config['params']['BUTTON_1_keyboard'],config['params']['BUTTON_2_keyboard']]
+else:
+    keyList = [config['params']['BUTTON_1_scanner'],config['params']['BUTTON_2_scanner']]
+
 
 study = []
 
@@ -82,7 +107,9 @@ def study_filename(subject_id_str):
         return 'study' + extension
     return 'study' + "." + str(subject_id_str) + extension
 
-def write_study():
+def write_study(practice=False):
+    if practice:
+        return
     if not participant_id:
         raise Exception("Shouldn't write to original study file! Please provide a valid subject ID.")
     with open(study_filename(participant_id), 'w') as file:
@@ -110,7 +137,7 @@ study.append({
     "Bonus":""
 })
 # init in case exp breaks
-write_study()
+write_study(practice=practice)
 # For practice quiz
 questions = [
     "What affects the amount of bonus money you will earn?",
@@ -150,20 +177,24 @@ def get_decay_rate(galaxy):
 galaxy = None # Galaxy is initialized later and can randomly start between planet types
 
 # If first is true it randomly chooses a planet type but if not it uses the 80% stay 20% switch
-def get_galaxy(first=False):
-    global galaxy
-    if first is True:
-        galaxy = np.random.randint(0,3)
-    else:
-        percentNum = np.random.randint(1,11)
-        if percentNum > 8:
-            newGalaxy = galaxy
-            while newGalaxy == galaxy:
-                newGalaxy = np.random.randint(0,3)
-            galaxy = newGalaxy
-        
+# def get_galaxy(first=False):
+#     global galaxy
+#     if first is True:
+#         galaxy = np.random.randint(0,3)
+#     else:
+#         percentNum = np.random.randint(1,11)
+#         if percentNum > 8:
+#             newGalaxy = galaxy
+#             while newGalaxy == galaxy:
+#                 newGalaxy = np.random.randint(0,3)
+#             galaxy = newGalaxy
 
-def show_text(text, duration=0, image_path=None,x=0.5,y=0.6,height=0.3,text_height=config['params']['FONT_SIZE'],home=False):
+def get_galaxy(blockNum,alien_index):
+    global galaxy
+    galaxy = galaxy_order[blockNum][alien_index]
+
+
+def show_text(text, duration=0, image_path=None,x=0.5,y=0.6,height=0.3,text_height=config['params']['FONT_SIZE'],home=False,keyList=keyList+["space"]):
     """Displays a text message either until a key is pressed or for a specified duration (Default unlimited duration)"""
     global text_index,study,experiment_clock
     text_index += 1 # Used for trial data descriptions
@@ -205,7 +236,7 @@ def show_text(text, duration=0, image_path=None,x=0.5,y=0.6,height=0.3,text_heig
             }) 
         else:
             # Only keys taken in exp (need to change to specify which key to use)
-            event.waitKeys(keyList=["space",keyList[0],keyList[1]])
+            event.waitKeys(keyList=keyList)
             if home == False:
                 study.append({
                     "ID": "",
@@ -302,7 +333,8 @@ def show_image(img_path, duration=1.5):
 def show_animation(images, frame_time=0.667,test=False,gem_img=hundred_img):
     """Displays an animation sequence by flipping through images."""
     global decay,gem,galaxy,study,experiment_clock,dig_index,first_planet,prt_clock,total_gems
-
+    frame_time = make_jitter(minJit=2,meanJit=4,maxJit=7) / 3
+    print(frame_time)
     for img in images: # Flips through img in images at speed frame_time
         stim = visual.ImageStim(win, image=img, size=(1.2,1.2))
         stim.draw()
@@ -311,7 +343,7 @@ def show_animation(images, frame_time=0.667,test=False,gem_img=hundred_img):
     stim = visual.ImageStim(win, image=gem_img, size=(1.2,1.2)) # After animation shows image with gems with img path gem_img
     stim.draw()
     win.flip()
-    core.wait(make_jitter(minJit=3,meanJit=4,maxJit=7)) ### TESTING TO JITTER REWARD TIME
+    core.wait(make_jitter(minJit=2,meanJit=4,maxJit=7)) ### TESTING TO JITTER REWARD TIME
     if test == False: # Test is for the instruction digging trial, not practice nor main phase
         img_stim = visual.ImageStim(win, image=land_img, size=(1.2,1.2)) # After animation shows image with gems with img path gem_img
         img_stim.draw()
@@ -325,7 +357,7 @@ def show_animation(images, frame_time=0.667,test=False,gem_img=hundred_img):
         if keys:
             img_stim.draw()
             win.flip()
-            core.wait(make_jitter(minJit=2,meanJit=4,maxJit=7)) ### TESTING for decision delay
+            # core.wait(make_jitter(minJit=2,meanJit=4,maxJit=7)) ### TESTING for decision delay
             key,RT = keys[0] # RT used for data collection
             if keyList[0] in key: # Dig more
                 if decay: # practice trials do not have decay
@@ -543,23 +575,25 @@ def run_quiz(questions,choices,correct_answers):
 
 # Repeat instructions if they fail the quiz
 def repeat_inst():
-    show_text("Howdy! In this experiment, you’ll be an explorer traveling through space to collect space treasure. Your mission is to collect as much treasure as possible. Press the space bar to begin reading the instructions!",image_path=intro_ast,y=0.7,x=0.4)
-    show_text("As a space explorer, you’ll visit different planets to dig for space treasure, these pink gems. The more space treasure you mine, the more bonus payment you’ll win! \n\n[Press the space bar to continue]",image_path=intro_gem_img)
-    show_text("When you’ve arrived at a new planet, you will dig once.\n\nThen, you get to decide if you want to stay on the planet and dig again or travel to a new planet and dig there. \n\nTo stay and dig, press the letter ‘A’ on the keyboard. Try pressing it now!",image_path=land_img,height=0.6,x=1,y=1)
+    show_text("Howdy! In this experiment, you'll be an explorer traveling through space to collect space treasure. Your mission is to collect as much treasure as possible. Press the space bar to begin reading the instructions!",image_path=intro_ast,y=0.7,x=0.4)
+    show_text("As a space explorer, you'll visit different planets to dig for space treasure, these pink gems. The more space treasure you mine, the more bonus payment you'll win! \n\n[Press the space bar to continue]",image_path=intro_gem_img)
+    show_text("When you've arrived at a new planet, you will dig once.\n\nThen, you get to decide if you want to stay on the planet and dig again or travel to a new planet and dig there. \n\nTo stay and dig, press the letter ‘A' on the keyboard. Try pressing it now!",image_path=land_img,height=0.6,x=1,y=1)
     dig_instruction(practice=True)
-    show_text("The longer you mine a planet the fewer gems you’ll get with each dig.\n\nWhen gems are running low, you may want to travel to a new planet that hasn’t been overmined.\n\nPlanets are very far apart in this galaxy, so it will take some time to travel between them.\n\nThere are lots and lots of planets for you to visit, so you won’t be able to return to any planets you’ve already visited.\n\nTo leave this planet and travel to a new one, press the letter ‘L’ on the keyboard. Try pressing it now!",image_path=intro_travel,height=0.6,x=0.8,y=0.8,text_height=0.05)
+    show_text("The longer you mine a planet the fewer gems you'll get with each dig.\n\nWhen gems are running low, you may want to travel to a new planet that hasn't been overmined.\n\nPlanets are very far apart in this galaxy, so it will take some time to travel between them.\n\nThere are lots and lots of planets for you to visit, so you won't be able to return to any planets you've already visited.\n\nTo leave this planet and travel to a new one, press the letter ‘L' on the keyboard. Try pressing it now!",image_path=intro_travel,height=0.6,x=0.8,y=0.8,text_height=0.05)
     travel_trial()
     show_text("When you arrive at a new planet, an alien from that planet will greet you!\n\n[Press the space bar to continue]",image_path=intro_alien,height=0.6,y=1,x=1)
-    show_text("If you’re not fast enough in making a choice, you’ll have to wait a few seconds before you can make another one.\n\nYou can’t dig for more gems or travel to new planets. You just have to sit and wait.\n\n[Press the space bar to continue]",image_path=timeout_img,height=0.5,x=1,y=1)
-    show_text("After digging and traveling for a while, you’ll be able to take a break at home base.\n\nYou can spend at most 1 minute at home base — there are still a lot of gems left to collect!\n\nYou will spend 30 minutes mining gems and traveling to new planets no matter what.\n\nYou will visit home base every 6 minutes, so, you will visit home base four times during the game.\n\n[Press the space bar to continue]",image_path=home_base,height=0.5,x=1,y=1,text_height=0.05)
+    show_text("If you're not fast enough in making a choice, you'll have to wait a few seconds before you can make another one.\n\nYou can't dig for more gems or travel to new planets. You just have to sit and wait.\n\n[Press the space bar to continue]",image_path=timeout_img,height=0.5,x=1,y=1)
+    show_text("After digging and traveling for a while, you'll be able to take a break at home base.\n\nYou can spend at most 1 minute at home base — there are still a lot of gems left to collect!\n\nYou will spend 30 minutes mining gems and traveling to new planets no matter what.\n\nYou will visit home base every 6 minutes, so, you will visit home base four times during the game.\n\n[Press the space bar to continue]",image_path=home_base,height=0.5,x=1,y=1,text_height=0.05)
     run_quiz(questions=questions,choices=choices,correct_answers=correct_answers)
 
 # 1 minute rest at homebase for breaks
-def rest_homebase():
+def rest_homebase(run_num):
     """When participants need to rest at homebase"""
     global study,experiment_clock,block_time
-    show_text(text="You have been traveling for a while. Time to take a break at home base!",height=0.5,image_path=home_base,x=1,y=1,duration=60,home=True)
+    show_text(text="You have been traveling for a while. Time to take a break at home base, your experimenter will speak with you shortly. This break will last one minute.",height=0.5,image_path=home_base,x=1,y=1,duration=60,home=True)
     show_text("The task is continuing now",height=0,duration=1.5)
+    
+
     study.append({
         "ID": "",
         "TrialType":f"home_base",
@@ -577,6 +611,10 @@ def rest_homebase():
         "TimeInBlock": block_time, # Block time is fixed from block_loop
         "Bonus":""
     })
+    
+    if run_num:
+        run_study_dict[run_num] = study
+        study = []
 
 def make_jitter(minJit=2, meanJit=4, maxJit=7):
     u =np.random.rand()
@@ -596,11 +634,11 @@ def block_loop(blockNum):
     while timer.getTime() < block_length: # Loop runs for as long as the timer is under block_length
         first_planet = True
         if alien_index >= len(planets): # If they get through all the aliens it restarts
-            alien_index = 0
+            break
         if first_trial:
-            get_galaxy(first=True) # Get first galaxy type
+            get_galaxy(blockNum,alien_index) # Get first galaxy type
         else:
-            get_galaxy() # Get galaxy types with 80/20 distribution
+            get_galaxy(blockNum,alien_index) # Get galaxy types with 80/20 distribution
         first_trial = False
         # Initial decay rate and gem selection
         decay = get_decay_rate(galaxy=galaxy)
@@ -626,17 +664,62 @@ def block_loop(blockNum):
         show_image(img_path=planets[alien_index],duration=3) # Show the first alien welcome
         dig_instruction(gems=gem_path) # And first digging trial done automatically
         alien_index += 1
-        
+
+    end_cross() # 12 seconds of blank time so task can end without spillover
     block_time = timer.getTime() # when timer goes above block_length it logs the time
-    write_study()
+    write_study(practice=practice)
     win.flip()
     core.wait(1)
 
-# How data is saved to CSV
-def save_data(participant_id, trials):
+def save_run_data(participant_id,run:int):
     """Save collected data to a CSV file, automatically detecting headers."""
     global study,total_gems
-    study.append({
+
+    trials=run_study_dict[run]
+
+    trials.append({
+            "ID": "",
+            "TrialType":"RunEnd",
+            "BlockNum": int(run),
+            "AlienOrder": "",
+            "QuizResp": "",
+            "QuizFailedNum": "",
+            "TimeElapsed": experiment_clock.getTime(),
+            "RT": "",
+            "PRT": "",
+            "Galaxy": "",
+            "DecayRate": "",
+            "AlienIndex": "",
+            "GemValue": "",
+            "TimeInBlock": "",
+            "Bonus": ""
+        })
+    folder_name = "data"
+    os.makedirs(folder_name, exist_ok=True)  # Uses data directory and checks if it exists before adding
+
+    filename = os.path.join(folder_name, f"participant_{participant_id}_run_{run}.csv") # Data is saved under the id
+
+    if not trials: # checks if it is empty
+        print("No trial data to save.")
+        return 
+
+    headers = trials[0].keys()  # Header is first study keys (should be consistent accross study calls)
+
+    with open(filename, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=headers)
+        writer.writeheader()
+        
+        for trial in trials: # Every row is a trial
+            writer.writerow(trial) 
+
+    print(f"Data saved to {filename}") # Confirmation that data saved
+
+# How data is saved to CSV
+def save_data(participant_id):
+    """Save collected data to a CSV file, automatically detecting headers."""
+    global study,total_gems
+    full_study = [item for sublist in run_study_dict.values() for item in sublist]
+    full_study.append({
             "ID": "",
             "TrialType":"StudyEnd",
             "BlockNum": "",
@@ -658,17 +741,17 @@ def save_data(participant_id, trials):
 
     filename = os.path.join(folder_name, f"participant_{participant_id}.csv") # Data is saved under the id
 
-    if not trials: # checks if it is empty
+    if not full_study: # checks if it is empty
         print("No trial data to save.")
         return 
 
-    headers = trials[0].keys()  # Header is first study keys (should be consistent accross study calls)
+    headers = full_study[0].keys()  # Header is first study keys (should be consistent accross study calls)
 
     with open(filename, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=headers)
         writer.writeheader()
         
-        for trial in trials: # Every row is a trial
+        for trial in full_study: # Every row is a trial
             writer.writerow(trial) 
 
     print(f"Data saved to {filename}") # Confirmation that data saved
@@ -677,65 +760,92 @@ def calibration_cross():
     global experiment_clock
     stim = visual.TextStim(win, text='+', color='black', height=0.25, pos=(0, 0), wrapWidth=config['params']['TEXTBOX_WIDTH'])
     stim.draw() # Pushes it to screen
+    win.flip()
     event.waitKeys(keyList=['5'])
     print("Next run starting")
     experiment_clock = core.Clock()
-    show_text(text="+", text_height=0.25, duration=12)
+    core.wait(12)
+
+def end_cross(duration=12):
+    stim = visual.TextStim(win, text='+', color='black', height=0.25, pos=(0, 0), wrapWidth=config['params']['TEXTBOX_WIDTH'])
+    stim.draw() # Pushes it to screen
+    win.flip()
+    core.wait(duration)
+
 
 # Main experiment flow
 
 ############################################################# TIMELINE #############################################################
 
-show_text("Howdy! In this experiment, you’ll be an explorer traveling through space to collect space treasure. Your mission is to collect as much treasure as possible. Press the space bar to begin reading the instructions!",image_path=intro_ast,y=0.7,x=0.4)
+if practice:
+    show_text("Howdy! In this experiment, you'll be an explorer traveling through space to collect space treasure. Your mission is to collect as much treasure as possible. Press the space bar to begin reading the instructions!",image_path=intro_ast,y=0.7,x=0.4)
 
-show_text("As a space explorer, you’ll visit different planets to dig for space treasure, these pink gems. The more space treasure you mine, the more bonus payment you’ll win! \n\n[Press the space bar to continue]",image_path=intro_gem_img)
+    show_text("As a space explorer, you'll visit different planets to dig for space treasure, these pink gems. The more space treasure you mine, the more bonus payment you'll win! \n\n[Press the space bar to continue]",image_path=intro_gem_img)
 
-show_text("When you’ve arrived at a new planet, you will dig once.\n\nThen, you get to decide if you want to stay on the planet and dig again or travel to a new planet and dig there. \n\nTo stay and dig, press the letter ‘A’ on the keyboard. Try pressing it now!",image_path=land_img,height=0.6,x=1,y=1)
+    show_text("When you've arrived at a new planet, you will dig once.\n\nThen, you get to decide if you want to stay on the planet and dig again or travel to a new planet and dig there. \n\nTo stay and dig, press the letter ‘A' on the keyboard. Try pressing it now!",image_path=land_img,height=0.6,x=1,y=1)
 
-dig_instruction(practice=True)
+    dig_instruction(practice=True)
 
-show_text("The longer you mine a planet the fewer gems you’ll get with each dig.\n\nWhen gems are running low, you may want to travel to a new planet that hasn’t been overmined.\n\nPlanets are very far apart in this galaxy, so it will take some time to travel between them.\n\nThere are lots and lots of planets for you to visit, so you won’t be able to return to any planets you’ve already visited.\n\nTo leave this planet and travel to a new one, press the letter ‘L’ on the keyboard. Try pressing it now!",image_path=intro_travel,height=0.6,x=0.8,y=0.8,text_height=0.05)
+    show_text("The longer you mine a planet the fewer gems you'll get with each dig.\n\nWhen gems are running low, you may want to travel to a new planet that hasn't been overmined.\n\nPlanets are very far apart in this galaxy, so it will take some time to travel between them.\n\nThere are lots and lots of planets for you to visit, so you won't be able to return to any planets you've already visited.\n\nTo leave this planet and travel to a new one, press the letter ‘L' on the keyboard. Try pressing it now!",image_path=intro_travel,height=0.6,x=0.8,y=0.8,text_height=0.05)
 
-travel_trial()
+    travel_trial()
 
-show_text("When you arrive at a new planet, an alien from that planet will greet you!\n\n[Press the space bar to continue]",image_path=intro_alien,height=0.6,y=1,x=1)
+    show_text("When you arrive at a new planet, an alien from that planet will greet you!\n\n[Press the space bar to continue]",image_path=intro_alien,height=0.6,y=1,x=1)
 
-show_text("If you’re not fast enough in making a choice, you’ll have to wait a few seconds before you can make another one.\n\nYou can’t dig for more gems or travel to new planets. You just have to sit and wait.\n\n[Press the space bar to continue]",image_path=timeout_img,height=0.5,x=1,y=1)
+    show_text("If you're not fast enough in making a choice, you'll have to wait a few seconds before you can make another one.\n\nYou can't dig for more gems or travel to new planets. You just have to sit and wait.\n\n[Press the space bar to continue]",image_path=timeout_img,height=0.5,x=1,y=1)
 
-show_text("After digging and traveling for a while, you’ll be able to take a break at home base.\n\nYou can spend at most 1 minute at home base — there are still a lot of gems left to collect!\n\nYou will spend 30 minutes mining gems and traveling to new planets no matter what.\n\nYou will visit home base every 6 minutes, so, you will visit home base four times during the game.\n\n[Press the space bar to continue]",image_path=home_base,height=0.5,x=1,y=1,text_height=0.05)
+    show_text("After digging and traveling for a while, you'll be able to take a break at home base.\n\nYou can spend at most 1 minute at home base — there are still a lot of gems left to collect!\n\nYou will spend 30 minutes mining gems and traveling to new planets no matter what.\n\nYou will visit home base every 6 minutes, so, you will visit home base four times during the game.\n\n[Press the space bar to continue]",image_path=home_base,height=0.5,x=1,y=1,text_height=0.05)
 
-run_quiz(questions=questions,choices=choices,correct_answers=correct_answers)
+    run_quiz(questions=questions,choices=choices,correct_answers=correct_answers)
 
-show_text("Now, you'll play a practice game, so you can practice mining space treasure and traveling to new planets.\n\nIn the practice game, you'll be digging up barrels of gems. But, in the real game, you'll be digging up the gems themselves.\n\nPress the space bar to begin practice!", height=0)
+    show_text("Now, you'll play a practice game, so you can practice mining space treasure and traveling to new planets.\n\nIn the practice game, you'll be digging up barrels of gems. But, in the real game, you'll be digging up the gems themselves.\n\nPress the space bar to begin practice!", height=0)
 
-show_image(img_path=practice_alien,duration=3)
-dig_instruction(gems=barrel_img)
+    show_image(img_path=practice_alien,duration=3)
+    dig_instruction(gems=barrel_img)
 
-show_button_text(text="Now that you know how to dig for space treasure and travel to new planets, you can start exploring the universe!\n\nDo you want to play the practice game again or get started with the real game?")
+    show_button_text(text="Now that you know how to dig for space treasure and travel to new planets, you can start exploring the universe!\n\nDo you want to play the practice game again or get started with the real game in the scanner?")
 
-calibration_cross()
-block_loop(1)
-rest_homebase()
+else:
+    show_text("Welcome! We are going to run through the practice game again in the scanner before starting the main task.\n\nIn the practice game, you'll be digging up barrels of gems. But, in the real game, you'll be digging up the gems themselves.\n\nPress the '1' button to begin the practice!", height=0)
 
-calibration_cross()
-block_loop(2)
-rest_homebase()
+    practice_clock = core.Clock()
+    while practice_clock.getTime() < 30:
+        print(practice_clock.getTime())
+        show_image(img_path=practice_alien,duration=3)
+        dig_instruction(gems=barrel_img)
+    practice_clock.getTime()
 
-calibration_cross()
-block_loop(3)
-rest_homebase()
+    show_text("Great! Now that you have done the practice, you can start exploring the universe! When you are ready to begin the real game, press the '1' button on your button box!", height=0)
+    win.flip()
+    calibration_cross()
+    block_loop(1)
+    
+    rest_homebase(1)
+    save_run_data(participant_id,1)
 
-calibration_cross()
-block_loop(4)
-rest_homebase()
+    calibration_cross()
+    block_loop(2)
+    rest_homebase(2)
+    save_run_data(participant_id,2)
 
-calibration_cross()
-block_loop(5)
+    calibration_cross()
+    block_loop(3)
+    rest_homebase(3)
+    save_run_data(participant_id,3)
 
-#Save data
-save_data(participant_id, study)
+    calibration_cross()
+    block_loop(4)
+    rest_homebase(4)
+    save_run_data(participant_id,4)
 
-show_text(f"Thank you for participating! Your bonus money is ${int(np.round(total_gems * 0.0002))} Please notify your experimenter you have completed the study.")
+    calibration_cross()
+    block_loop(5)
+    save_run_data(participant_id,5)
+
+    #Save data
+    save_data(participant_id)
+
+    show_text(f"Thank you for participating! Your bonus money is ${int(np.round(total_gems * 0.0002))} Your experimenter will be in contact with you shortly.")
 
 win.close()
 core.quit()
