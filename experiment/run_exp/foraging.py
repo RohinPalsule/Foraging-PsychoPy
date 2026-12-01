@@ -50,6 +50,8 @@ travel_sequence = [image_prefix + r for r in config["rocket_sequence"]]
 # Randomized planets
 planet_prefix = np.random.choice(np.arange(1,121), 120, replace=False)
 planets = [image_prefix + f"aliens/alien_planet-{planet}.jpg" for planet in planet_prefix]
+
+planet_bye = [image_prefix + f"aliens/alien_bye/alien_planet_bye-{planet}.jpg" for planet in planet_prefix]
 gem = 0
 decay = None
 alien_index = 0
@@ -405,6 +407,7 @@ def show_animation(images, frame_time=0.667,test=False,gem_img=hundred_img):
                             "TimeInBlock": "",
                             "Bonus":""
                         })
+                        alien_bye_trial(alien_index)
                     else:
                         study.append({
                             "ID": "",
@@ -479,15 +482,41 @@ def too_slow():
 def dig_instruction(practice=False,gems=hundred_img):
     show_animation(dig_sequence, frame_time=0.667,test=practice,gem_img=gems)
 
+def alien_bye_trial(trial_idx):
+    global study
+    study.append({
+        "ID": "",
+        "TrialType":f"Alien_Bye",
+        "BlockNum": "",
+        "AlienOrder": "",
+        "QuizResp": "",
+        "QuizFailedNum": "",
+        "TimeElapsed": experiment_clock.getTime(),
+        "RT": "",
+        "PRT": "",
+        "Galaxy": "",
+        "DecayRate": "",
+        "AlienIndex": "",
+        "GemValue": "",
+        "TimeInBlock": "",
+        "Bonus":""
+    })
+    planet_img = planet_bye[trial_idx]
+    stim = visual.ImageStim(win, image=planet_img, size=(1.2,1.2))
+    stim.draw()
+    win.flip()
+    core.wait(3)
+
 # Rocket travel trials
-def travel_trial():
+def travel_trial(waitTime=6/9):
     """Simulates travel sequence"""
     global study
+    
     for img in travel_sequence: # Animates through all images and then waits 1 sec after for 10 sec total
         stim = visual.ImageStim(win, image=img, size=(1.2,1.2))
         stim.draw()
         win.flip()
-        core.wait(1)
+        core.wait(waitTime)
     core.wait(1)
     study.append({
         "ID": "",
@@ -580,7 +609,7 @@ def repeat_inst():
     show_text("When you've arrived at a new planet, you will dig once.\n\nThen, you get to decide if you want to stay on the planet and dig again or travel to a new planet and dig there. \n\nTo stay and dig, press the letter ‘A' on the keyboard. Try pressing it now!",image_path=land_img,height=0.6,x=1,y=1)
     dig_instruction(practice=True)
     show_text("The longer you mine a planet the fewer gems you'll get with each dig.\n\nWhen gems are running low, you may want to travel to a new planet that hasn't been overmined.\n\nPlanets are very far apart in this galaxy, so it will take some time to travel between them.\n\nThere are lots and lots of planets for you to visit, so you won't be able to return to any planets you've already visited.\n\nTo leave this planet and travel to a new one, press the letter ‘L' on the keyboard. Try pressing it now!",image_path=intro_travel,height=0.6,x=0.8,y=0.8,text_height=0.05)
-    travel_trial()
+    travel_trial(waitTime=1)
     show_text("When you arrive at a new planet, an alien from that planet will greet you!\n\n[Press the space bar to continue]",image_path=intro_alien,height=0.6,y=1,x=1)
     show_text("If you're not fast enough in making a choice, you'll have to wait a few seconds before you can make another one.\n\nYou can't dig for more gems or travel to new planets. You just have to sit and wait.\n\n[Press the space bar to continue]",image_path=timeout_img,height=0.5,x=1,y=1)
     show_text("After digging and traveling for a while, you'll be able to take a break at home base.\n\nYou can spend at most 1 minute at home base — there are still a lot of gems left to collect!\n\nYou will spend 30 minutes mining gems and traveling to new planets no matter what.\n\nYou will visit home base every 6 minutes, so, you will visit home base four times during the game.\n\n[Press the space bar to continue]",image_path=home_base,height=0.5,x=1,y=1,text_height=0.05)
@@ -788,7 +817,7 @@ if practice:
 
     show_text("The longer you mine a planet the fewer gems you'll get with each dig.\n\nWhen gems are running low, you may want to travel to a new planet that hasn't been overmined.\n\nPlanets are very far apart in this galaxy, so it will take some time to travel between them.\n\nThere are lots and lots of planets for you to visit, so you won't be able to return to any planets you've already visited.\n\nTo leave this planet and travel to a new one, press the letter ‘L' on the keyboard. Try pressing it now!",image_path=intro_travel,height=0.6,x=0.8,y=0.8,text_height=0.05)
 
-    travel_trial()
+    travel_trial(waitTime=1)
 
     show_text("When you arrive at a new planet, an alien from that planet will greet you!\n\n[Press the space bar to continue]",image_path=intro_alien,height=0.6,y=1,x=1)
 
