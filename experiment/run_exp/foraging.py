@@ -193,7 +193,7 @@ galaxy = None # Galaxy is initialized later and can randomly start between plane
 
 def get_galaxy(blockNum,alien_index):
     global galaxy
-    galaxy = galaxy_order[blockNum][alien_index]
+    galaxy = galaxy_order[blockNum-1][alien_index]
 
 
 def show_text(text, duration=0, image_path=None,x=0.5,y=0.6,height=0.3,text_height=config['params']['FONT_SIZE'],home=False,keyList=keyList+["space"]):
