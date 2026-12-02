@@ -653,7 +653,7 @@ def make_jitter(minJit=2, meanJit=4, maxJit=7):
     if jitter > maxJit:
         jitter = maxJit 
     return jitter
-
+reset_index = 0
 # Where the main task is run
 def block_loop(blockNum):
     """Main task loop divided into blocks"""
@@ -664,10 +664,12 @@ def block_loop(blockNum):
         first_planet = True
         if alien_index >= len(planets): # If they get through all the aliens it restarts
             break
+        
         if first_trial:
-            get_galaxy(blockNum,alien_index) # Get first galaxy type
+            reset_index = 0
+            get_galaxy(blockNum,reset_index) # Get first galaxy type
         else:
-            get_galaxy(blockNum,alien_index) # Get galaxy types with 80/20 distribution
+            get_galaxy(blockNum,reset_index) # Get galaxy types with 80/20 distribution
         first_trial = False
         # Initial decay rate and gem selection
         decay = get_decay_rate(galaxy=galaxy)
@@ -693,6 +695,7 @@ def block_loop(blockNum):
         show_image(img_path=planets[alien_index],duration=3) # Show the first alien welcome
         dig_instruction(gems=gem_path) # And first digging trial done automatically
         alien_index += 1
+        reset_index += 1
 
     end_cross() # 12 seconds of blank time so task can end without spillover
     block_time = timer.getTime() # when timer goes above block_length it logs the time
