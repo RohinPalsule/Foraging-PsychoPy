@@ -1,0 +1,980 @@
+- AlienIndex: 26
+  AlienOrder: ''
+  BlockNum: 5
+  Bonus: ''
+  DecayRate: 0.5202441536361239
+  Galaxy: 1
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 12.000067000000854
+    state:
+      format: &id001 !!python/name:builtins.float ''
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: start_loop
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 92
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 1.5510576666656561
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 23.17885112499971
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Dig_Trial_60
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 48
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 0.5917300416658691
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 34.271277416666635
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Dig_Trial_61
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 25
+  ID: ''
+  PRT: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 23.20369170833328
+    state:
+      format: *id001
+      lastReset: 1796248463.281112
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 0.05740004166545987
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 44.82831358333351
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Travel_Trial
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 44.828318083335034
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Alien_Bye
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 54.934726249999585
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Travel_Planet
+- AlienIndex: 27
+  AlienOrder: ''
+  BlockNum: 5
+  Bonus: ''
+  DecayRate: 0.471655246141175
+  Galaxy: 1
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 54.93751545833402
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: start_loop
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 105
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 0.7069050833306392
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 69.26186808333478
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Dig_Trial_62
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 50
+  ID: ''
+  PRT: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 8.144863249999617
+    state:
+      format: *id001
+      lastReset: 1796248510.210089
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 0.9426583333352028
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 76.69856824999988
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Travel_Trial
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 76.69857279166717
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Alien_Bye
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 86.80748483333446
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Travel_Planet
+- AlienIndex: 28
+  AlienOrder: ''
+  BlockNum: 5
+  Bonus: ''
+  DecayRate: 0.5087076441585462
+  Galaxy: 1
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 86.81029024999953
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: start_loop
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 103
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 0.3390715416680905
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 100.76346504166577
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Dig_Trial_63
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 52
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 0.21988874999988184
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 115.47400662499967
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Dig_Trial_64
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 26
+  ID: ''
+  PRT: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 29.624470458335054
+    state:
+      format: *id001
+      lastReset: 1796248542.079427
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 0.07793300000048475
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 130.0475812500008
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Travel_Trial
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 130.04759766666575
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Alien_Bye
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 140.1540134583338
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Travel_Planet
+- AlienIndex: 29
+  AlienOrder: ''
+  BlockNum: 5
+  Bonus: ''
+  DecayRate: 0.5070036306708784
+  Galaxy: 1
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 140.15623770833372
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: start_loop
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 101
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 0.15390195833424514
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 152.91560429166566
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Dig_Trial_65
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 51
+  ID: ''
+  PRT: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 8.0265228749995
+    state:
+      format: *id001
+      lastReset: 1796248594.416586
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 1.3646836666666786
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 160.78691450000042
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Travel_Trial
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 160.78691937500116
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Alien_Bye
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 170.91254491666587
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Travel_Planet
+- AlienIndex: 30
+  AlienOrder: ''
+  BlockNum: 5
+  Bonus: ''
+  DecayRate: 0.5156727295018158
+  Galaxy: 1
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 170.91490158333363
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: start_loop
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 98
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 0.2614612916677288
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 179.78634616666568
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Dig_Trial_66
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 51
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 0.32648295833496377
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 190.61556445833412
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Dig_Trial_67
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 26
+  ID: ''
+  PRT: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 26.178226625001116
+    state:
+      format: *id001
+      lastReset: 1796248621.1797
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 0.5739831250011775
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 205.70179300000018
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Travel_Trial
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 205.70179758333506
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Alien_Bye
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 215.80769558333486
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Travel_Planet
+- AlienIndex: 31
+  AlienOrder: ''
+  BlockNum: 5
+  Bonus: ''
+  DecayRate: 0.5640622676943174
+  Galaxy: 1
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 215.81039966666685
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: start_loop
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 97
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 0.6731170416660461
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 234.0966865416667
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Dig_Trial_68
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 55
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: NA
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 244.7373163333341
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Too_slow
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 31
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 0.0355045833348413
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 254.2648632916662
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Dig_Trial_69
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 17
+  ID: ''
+  PRT: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 33.45244141666626
+    state:
+      format: *id001
+      lastReset: 1796248675.0783172
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 0.10080366666443297
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 266.8747458750004
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Travel_Trial
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 266.87475433333384
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Alien_Bye
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 276.98281641666654
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Travel_Planet
+- AlienIndex: 32
+  AlienOrder: ''
+  BlockNum: 5
+  Bonus: ''
+  DecayRate: 0.5434163742591279
+  Galaxy: 1
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 276.98508845833385
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: start_loop
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 98
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: NA
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 296.72162191666575
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Too_slow
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 53
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: NA
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 313.38081650000095
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Too_slow
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 29
+  ID: ''
+  PRT: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 0.80133129166461
+    state:
+      format: *id001
+      lastReset: 1796248764.592573
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 0.7991205416674347
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 323.73809470833476
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Travel_Trial
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 323.73809916666687
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Alien_Bye
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 333.85121358333527
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Travel_Planet
+- AlienIndex: 33
+  AlienOrder: ''
+  BlockNum: 5
+  Bonus: ''
+  DecayRate: 0.43947632902527656
+  Galaxy: 1
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 333.8540810000013
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: start_loop
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 100
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 1.3851468333341472
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 345.86098116666653
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Dig_Trial_70
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 44
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 1.317301208335266
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 357.70499970833407
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Dig_Trial_71
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: 19
+  ID: ''
+  PRT: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 21.72130083333286
+    state:
+      format: *id001
+      lastReset: 1796248786.128702
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: 0.9950989583303453
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 366.194241541667
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Travel_Trial
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 366.19424616666583
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Alien_Bye
+- AlienIndex: ''
+  AlienOrder: ''
+  BlockNum: ''
+  Bonus: ''
+  DecayRate: ''
+  Galaxy: ''
+  GemValue: ''
+  ID: ''
+  PRT: ''
+  QuizFailedNum: ''
+  QuizResp: ''
+  RT: ''
+  TimeElapsed: !!python/object/new:psychopy.clock.Timestamp
+    args:
+    - 376.3089142500012
+    state:
+      format: *id001
+      lastReset: 1796248441.656538
+  TimeInBlock: ''
+  TrialType: Travel_Planet
