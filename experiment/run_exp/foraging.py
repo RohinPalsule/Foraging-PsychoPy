@@ -707,6 +707,9 @@ def save_run_data(participant_id,run:int):
     """Save collected data to a CSV file, automatically detecting headers."""
     global study,total_gems
 
+    if run==5:
+            run_study_dict[run] = study
+            study = []
     trials=run_study_dict[run]
 
     trials.append({
